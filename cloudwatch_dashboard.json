@@ -1,0 +1,155 @@
+{
+    "widgets": [
+      {
+        "type": "metric",
+        "properties": {
+          "metrics": [
+            [ "GenAI/AgentCore", "LLMLatency", { "stat": "Average", "label": "Avg Latency" } ],
+            [ "...", { "stat": "p50", "label": "p50" } ],
+            [ "...", { "stat": "p90", "label": "p90" } ],
+            [ "...", { "stat": "p99", "label": "p99" } ]
+          ],
+          "view": "timeSeries",
+          "stacked": false,
+          "region": "us-east-1",
+          "title": "LLM Response Latency (ms)",
+          "period": 300,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "label": "Milliseconds"
+            }
+          }
+        }
+      },
+      {
+        "type": "metric",
+        "properties": {
+          "metrics": [
+            [ "GenAI/AgentCore", "LLMInvocations", { "stat": "Sum", "label": "Total Invocations" } ],
+            [ ".", "CacheHit", { "stat": "Sum", "label": "Cache Hits" } ],
+            [ ".", "LLMErrors", { "stat": "Sum", "label": "Errors" } ]
+          ],
+          "view": "timeSeries",
+          "stacked": false,
+          "region": "us-east-1",
+          "title": "LLM Invocations & Cache Performance",
+          "period": 300,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "label": "Count"
+            }
+          }
+        }
+      },
+      {
+        "type": "metric",
+        "properties": {
+          "metrics": [
+            [ "GenAI/AgentCore", "TotalTokens", { "stat": "Sum", "label": "Total Tokens" } ]
+          ],
+          "view": "timeSeries",
+          "stacked": false,
+          "region": "us-east-1",
+          "title": "Token Usage",
+          "period": 300,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "label": "Tokens"
+            }
+          }
+        }
+      },
+      {
+        "type": "metric",
+        "properties": {
+          "metrics": [
+            [ "GenAI/AgentCore", "LLMCost", { "stat": "Sum", "label": "Hourly Cost" } ]
+          ],
+          "view": "timeSeries",
+          "stacked": false,
+          "region": "us-east-1",
+          "title": "LLM Cost (USD)",
+          "period": 3600,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "label": "Cost ($)"
+            }
+          }
+        }
+      },
+      {
+        "type": "metric",
+        "properties": {
+          "metrics": [
+            [ "GenAI/AgentCore", "GuardrailBlocked", "Source", "Input", { "stat": "Sum", "label": "Input Blocked" } ],
+            [ "...", "Output", { "stat": "Sum", "label": "Output Blocked" } ]
+          ],
+          "view": "timeSeries",
+          "stacked": true,
+          "region": "us-east-1",
+          "title": "Guardrail Interventions",
+          "period": 300,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "label": "Count"
+            }
+          }
+        }
+      },
+      {
+        "type": "metric",
+        "properties": {
+          "metrics": [
+            [ "GenAI/AgentCore", "LLMLatency", "Intent", "informational", { "stat": "Average", "label": "Informational" } ],
+            [ "...", "assistance", { "stat": "Average", "label": "Assistance" } ],
+            [ "...", "navigation", { "stat": "Average", "label": "Navigation" } ]
+          ],
+          "view": "timeSeries",
+          "stacked": false,
+          "region": "us-east-1",
+          "title": "Latency by Intent Type",
+          "period": 300,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "label": "Milliseconds"
+            }
+          }
+        }
+      },
+      {
+        "type": "metric",
+        "properties": {
+          "metrics": [
+            [ "GenAI/AgentCore", "FAQAssisted", { "stat": "Sum", "label": "FAQ Assisted Responses" } ]
+          ],
+          "view": "timeSeries",
+          "stacked": false,
+          "region": "us-east-1",
+          "title": "FAQ-Assisted Responses",
+          "period": 300,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "label": "Count"
+            }
+          }
+        }
+      },
+      {
+        "type": "log",
+        "properties": {
+          "query": "SOURCE '/aws/genai/agentcore'\n| fields @timestamp, latency_ms, intent, success, cost_usd\n| sort @timestamp desc\n| limit 20",
+          "region": "us-east-1",
+          "title": "Recent LLM Invocations",
+          "stacked": false
+        }
+      }
+    ]
+  }
+  
